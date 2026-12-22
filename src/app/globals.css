@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fbfaf5;
+  --foreground: #23362a;
+  --card: #ffffff;
+  --card-foreground: #23362a;
+  --primary: #28583e;
+  --primary-foreground: #ffffff;
+  --accent: #f2c15b;
+  --accent-foreground: #28372a;
+  --muted: #edf1e9;
+  --muted-foreground: #66776c;
+  --border: #dce4d7;
+  --ring: #538264;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --font-sans: Arial, Helvetica, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--foreground); }
+button:not(:disabled) { cursor: pointer; }
+a { text-decoration: none; }
+.site-container { width: min(100% - 2rem, 1200px); margin-inline: auto; }
+.display-type { font-family: Georgia, "Times New Roman", serif; letter-spacing: -0.035em; }
+.photo-fallback { background: radial-gradient(ellipse at 25% 30%, #dfeac9, transparent 55%), linear-gradient(135deg, #7e9f70, #315c3f); }
+
+@media (min-width: 768px) {
+  .site-container { width: min(100% - 4rem, 1200px); }
+}
