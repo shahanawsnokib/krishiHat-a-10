@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Photo } from "@/components/photo";
 import { FeaturedHarvests } from "@/components/featured-harvests";
+import { Reveal } from "@/components/reveal";
 import { CropCategories } from "@/components/crop-categories";
 
 const steps = [
@@ -26,6 +27,7 @@ const steps = [
     description:
       "Choose how many kilograms you need and pre-order before harvest.",
   },
+  { icon: ShieldCheck, title: "Pay securely", description: "Complete checkout through SSLCommerz sandbox." },
   {
     icon: Truck,
     title: "Receive it fresh",
@@ -38,7 +40,7 @@ export default function HomePage() {
   return (
     <>
       <section className="site-container pt-8 md:pt-12">
-        <div className="grid overflow-hidden rounded-[2rem] bg-[#244d36] text-white md:grid-cols-[1.05fr_1fr]">
+        <Reveal className="grid overflow-hidden rounded-[2rem] bg-[#244d36] text-white md:grid-cols-[1.05fr_1fr]">
           <div className="flex flex-col justify-center px-6 py-12 sm:px-10 md:px-12 lg:py-16">
             <p className="mb-5 flex items-center gap-2 text-sm font-medium text-[#dfedc7]">
               <span className="size-2 rounded-full bg-accent" /> From
@@ -86,7 +88,7 @@ export default function HomePage() {
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
       <section className="site-container -mt-0">
         <form
@@ -132,7 +134,7 @@ export default function HomePage() {
           <h2 className="display-type text-center text-3xl font-bold md:text-4xl">
             From field to doorstep
           </h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <div className="mt-10 grid gap-6 md:grid-cols-4">
             {steps.map(({ icon: Icon, title, description }) => (
               <div
                 key={title}
@@ -160,7 +162,7 @@ export default function HomePage() {
               </h2>
               <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">
                 Tell the harvest assistant your preferred crop, quantity and
-                budget to discover matching demo batches.
+                budget to discover matching open harvests.
               </p>
             </div>
           </div>

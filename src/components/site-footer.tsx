@@ -22,10 +22,13 @@ export function SiteFooter() {
           <h2 className="font-bold">Your account</h2>
           <Link href="/login">Log in</Link>
           <Link href="/register?role=operator">Join as a farmer group</Link>
+          <p>Dhaka, Bangladesh</p>
+          <Link href="/batches?category=Fruit">Fruit harvests</Link>
+          <Link href="/batches?category=Rice+%26+Grain">Rice and grain</Link>
         </div>
       </div>
       <div className="site-container border-t border-border py-5 text-xs text-muted-foreground">
-        KrishiHaat · Frontend prototype using sample data
+        © {new Date().getFullYear()} KrishiHaat. Bangladesh.
       </div>
     </footer>
   );
