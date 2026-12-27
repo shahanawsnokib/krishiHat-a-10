@@ -24,12 +24,12 @@ export function Brand() {
     <Link
       href="/"
       aria-label="KrishiHaat home"
-      className="flex items-center gap-2.5"
+      className="flex min-w-0 items-center gap-2 sm:gap-2.5"
     >
-      <span className="grid size-10 place-items-center rounded-xl bg-primary text-white">
+      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary text-white sm:size-10">
         <Sprout className="size-6" />
       </span>
-      <span className="text-xl font-bold tracking-tight">
+      <span className="text-lg font-bold tracking-tight sm:text-xl">
         Krishi<span className="text-[#608b59]">Haat</span>
       </span>
     </Link>
@@ -59,8 +59,8 @@ export function SiteHeader() {
       <summary className="flex cursor-pointer list-none items-center gap-2 rounded-full focus-visible:outline-2 focus-visible:outline-primary" aria-label="Open account menu">
         <ProfileAvatar user={user} />
       </summary>
-      <div className="absolute right-0 z-50 mt-2 grid min-w-48 gap-2 rounded-xl border border-border bg-background p-3 shadow-lg">
-        <p className="break-words text-sm font-semibold">{user.name}</p>
+      <div className="absolute right-0 z-50 mt-2 grid w-48 gap-2 rounded-xl border border-border bg-background p-3 shadow-lg">
+        <p className="wrap-anywhere text-sm font-semibold">{user.name}</p>
         <span className="w-fit rounded-full bg-muted px-2 py-1 text-xs capitalize">{user.role === "buyer" ? "User" : user.role}</span>
         <Button asChild variant="ghost" className="justify-start">
           <Link href={dashboardPath(user.role)}><LayoutDashboard className="size-4" /> Dashboard</Link>
@@ -71,7 +71,7 @@ export function SiteHeader() {
   );
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
-      <div className="site-container flex h-[76px] items-center justify-between gap-5">
+      <div className="site-container flex h-16 items-center justify-between gap-2 sm:h-[76px] sm:gap-5">
         <Brand />
         <nav
           aria-label="Main navigation"
@@ -107,19 +107,19 @@ export function SiteHeader() {
             </>
           )}
         </div>
-        <div className="flex items-center gap-2 lg:hidden">
-        {accountMenu}
-        <Button
-          variant="ghost"
-          size="icon"
-          className="lg:hidden"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-navigation"
-          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-        >
-          {menuOpen ? <X /> : <Menu />}
-        </Button>
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2 lg:hidden">
+          {accountMenu}
+          <Button
+            variant="ghost"
+            size="icon"
+            className="size-11"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+          >
+            {menuOpen ? <X /> : <Menu />}
+          </Button>
         </div>
       </div>
       {logoutError && <p className="site-container py-2 text-sm text-red-700" role="alert">Could not log out. Try again.</p>}
@@ -127,7 +127,7 @@ export function SiteHeader() {
         <nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="site-container flex flex-col gap-2 border-t border-border py-4 lg:hidden"
+          className="site-container flex max-h-[calc(100dvh-4rem)] flex-col gap-2 overflow-y-auto border-t border-border py-4 lg:hidden"
         >
           {links.map((link) => (
             <Link
@@ -135,7 +135,7 @@ export function SiteHeader() {
               key={link.href}
               href={link.href}
               className={cn(
-                "rounded-xl px-3 py-2 text-sm",
+                "flex min-h-11 shrink-0 items-center rounded-xl px-3 text-sm",
                 active(link.href) && "bg-muted font-semibold",
               )}
             >

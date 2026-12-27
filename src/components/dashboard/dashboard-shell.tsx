@@ -4,7 +4,7 @@
 // The signed-in role determines dashboard navigation. Server routes enforce permissions.
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { saveAuthNotice } from "@/components/auth-notice";
 import {
@@ -62,11 +62,19 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   const { user, hydrated } = useDemo();
   const path = usePathname();
   const router = useRouter();
-  const [mobile, setMobile] = useState(false);
+  const drawer = useRef<HTMLDialogElement>(null);
   const [logoutError, setLogoutError] = useState(false);
   useEffect(() => {
     if (hydrated && !user) router.replace(`/login?next=${encodeURIComponent(path)}`);
   }, [hydrated, path, router, user]);
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) drawer.current?.close();
+    };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, []);
   if (!hydrated)
     return (
       <main className="grid min-h-screen place-items-center text-sm text-muted-foreground">
@@ -118,7 +126,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
             <Link
               key={href}
               href={href}
-              onClick={() => setMobile(false)}
+              onClick={() => drawer.current?.close()}
               aria-current={path === href ? "page" : undefined}
               className={cn(
                 "flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-muted-foreground hover:bg-muted hover:text-primary",
@@ -132,7 +140,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
         })}
         <Link
           href="/dashboard/profile"
-          onClick={() => setMobile(false)}
+          onClick={() => drawer.current?.close()}
           className={cn(
             "flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-muted-foreground hover:bg-muted",
             path === "/dashboard/profile" &&
@@ -167,54 +175,50 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   );
   return (
     <div className="min-h-screen bg-[#f4f6f0]">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-border bg-background p-5 lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col overflow-y-auto border-r border-border bg-background p-5 lg:flex">
         {sidebar}
       </aside>
-      {mobile && (
-        <div className="fixed inset-0 z-50 lg:hidden">
-          <button
-            aria-label="Close navigation"
-            className="absolute inset-0 bg-black/30"
-            onClick={() => setMobile(false)}
-          />
-          <aside className="relative flex h-full w-[280px] max-w-[90vw] flex-col overflow-y-auto bg-background p-5">
+      <dialog
+        ref={drawer}
+        aria-label="Dashboard menu"
+        className="dashboard-drawer fixed inset-y-0 left-0 m-0 h-dvh max-h-none w-72 max-w-[calc(100vw-1rem)] overflow-y-auto border-r border-border bg-background text-foreground backdrop:bg-black/40"
+        onClick={(event) => { if (event.target === event.currentTarget) drawer.current?.close(); }}
+      >
+          <div className="relative flex min-h-full flex-col p-4 sm:p-5">
             <Button
               size="icon"
               variant="ghost"
               className="absolute right-3 top-3"
               aria-label="Close menu"
-              onClick={() => setMobile(false)}
+              onClick={() => drawer.current?.close()}
             >
               <X />
             </Button>
             {sidebar}
-          </aside>
-        </div>
-      )}
+          </div>
+      </dialog>
       <div className="lg:pl-64">
         <header className="sticky top-0 z-20 flex min-h-16 items-center justify-between gap-3 border-b border-border bg-background px-4 py-3 sm:px-7">
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <Button
               variant="ghost"
               size="icon"
               aria-label="Open dashboard menu"
+              aria-haspopup="dialog"
               className="lg:hidden"
-              onClick={() => setMobile(true)}
+              onClick={() => drawer.current?.showModal()}
             >
               <Menu />
             </Button>
-            <p className="hidden text-sm font-semibold text-muted-foreground sm:block">
+            <p className="min-w-0 truncate text-sm font-semibold text-muted-foreground">
               {roleTitle(user.role)}
             </p>
-            <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">
-              KrishiHaat workspace
-            </span>
           </div>
-          <div className="flex items-center gap-3">
-            <Link href="/dashboard/profile" className="flex items-center gap-2">
+          <div className="min-w-0 max-w-[45%] shrink-0">
+            <Link href="/dashboard/profile" aria-label={`Open profile for ${user.name}`} className="flex min-w-0 items-center gap-2">
               <ProfileAvatar user={user} />
-              <span className="hidden text-sm font-semibold sm:block">
-                {user.name}
+              <span className="hidden min-w-0 text-sm font-semibold sm:block">
+                <span className="block truncate">{user.name}</span>
                 <span className="block text-xs font-normal capitalize text-muted-foreground">
                   {user.role}
                 </span>
@@ -222,7 +226,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
             </Link>
           </div>
         </header>
-        <main className="mx-auto max-w-[1440px] p-4 sm:p-7 lg:p-9">
+        <main className="mx-auto w-full min-w-0 max-w-[1440px] p-3 sm:p-6 lg:p-8">
           {children}
         </main>
       </div>

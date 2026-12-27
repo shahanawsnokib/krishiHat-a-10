@@ -9,9 +9,9 @@ export function ConfirmAction({ label, message, onConfirm, disabled }: {
   const dialog = useRef<HTMLDialogElement>(null);
   return <>
     <Button type="button" variant="outline" disabled={disabled} onClick={() => dialog.current?.showModal()}>{label}</Button>
-    <dialog ref={dialog} className="m-auto max-w-sm rounded-2xl border border-border bg-card p-6 text-foreground backdrop:bg-black/40">
+    <dialog ref={dialog} aria-label={label} className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-2xl border border-border bg-card p-4 text-foreground backdrop:bg-black/40 sm:p-6">
       <p>{message}</p>
-      <div className="mt-4 flex justify-end gap-2">
+      <div className="mt-4 flex flex-wrap justify-end gap-2">
         <Button type="button" variant="outline" onClick={() => dialog.current?.close()}>Cancel</Button>
         <Button type="button" onClick={() => { dialog.current?.close(); onConfirm(); }}>Confirm</Button>
       </div>
