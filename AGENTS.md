@@ -28,6 +28,7 @@ The reference demo is a functional guide only. Do not copy its layout, branding,
 8. Include appropriate loading, empty, error and success states. Use actual application data where available, not invented values. Clearly label mock data and preview-only features.
 9. Keep the frontend isolated from privileged operations. Do not expose secrets, Gemini keys or payment credentials, or use client-side roles as proof of authorization.
 10. Do not edit unrelated modules, replace the entire project, reset user changes or remove files without a specific reason.
+11. Keep the source beginner-friendly: use explicit file-based routes, descriptive names, clear JSX formatting, short functions and comments for unfamiliar logic. Avoid clever abstractions and unnecessary dependencies.
 
 ## Role-specific UI
 
@@ -61,6 +62,7 @@ Do not claim a successful build, authentication flow, payment or API integration
 - [Project structure](docs/PROJECT_STRUCTURE.md)
 - [Development workflow](docs/WORKFLOW.md)
 - [Local setup and current status](README.md)
+- [Beginner's guide](docs/BEGINNER_GUIDE.md)
 
 <!-- BEGIN:nextjs-agent-rules -->
 

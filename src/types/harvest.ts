@@ -1,4 +1,10 @@
-export type CropCategory = "Fruit" | "Rice & Grain" | "Vegetable" | "Fish" | "Honey & Dairy" | "Spice";
+export type CropCategory =
+  | "Fruit"
+  | "Rice & Grain"
+  | "Vegetable"
+  | "Fish"
+  | "Honey & Dairy"
+  | "Spice";
 
 export interface HarvestBatch {
   id: string;

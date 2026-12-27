@@ -2,7 +2,20 @@
 
 ## Current implementation
 
-The frontend lives in `client/`. The initial iteration is a public storefront using sample harvest data. Authentication is a UI preview; it is not connected to Firebase. Dependency installation and browser verification remain pending.
+The frontend lives in `client/`. It now includes the public marketplace, browser-local demo sign-in, role-aware dashboard screens, sample crop and order management, and a rule-based harvest assistant. The backend, Firebase, SSLCommerz and Gemini are not connected.
+
+### Added frontend modules
+
+- `src/app/dashboard/layout.tsx`: dashboard-only layout.
+- `src/app/dashboard/buyer/`, `operator/`, `admin/`, and `profile/`: separate file-based routes for each feature, with role-specific layouts.
+- `src/app/ai-assistant/page.tsx`: harvest assistant.
+- `src/components/dashboard/`: overview, shell, orders, batch management, admin management and reusable UI.
+- `src/components/demo-auth.tsx`, `batch-details.tsx`, `demo-order-estimate.tsx`, `featured-harvests.tsx`, `crop-categories.tsx`, `crop-assistant.tsx`, `app-shell.tsx`: storefront and interactive demo views.
+- `src/lib/demo-data.ts`, `demo-store.ts`, `demo-logic.ts`: typed sample fixtures, browser-local state, and demo rules.
+- `src/types/demo.ts`: demo users, crops, batches, orders and statuses.
+- `tests/demo-logic.test.mjs`: lifecycle tests.
+
+The initial directory tree below documents the foundation; the modules above extend it. Dashboard routes use individual page files to make the project easier for beginners to understand.
 
 ```text
 client/
@@ -37,10 +50,10 @@ client/
     │   │   ├── button.tsx
     │   │   ├── card.tsx
     │   │   └── input.tsx
-    │   ├── auth-preview.tsx
+    │   ├── demo-auth.tsx
     │   ├── harvest-card.tsx
     │   ├── harvest-catalog.tsx
-    │   ├── order-estimate.tsx
+    │   ├── demo-order-estimate.tsx
     │   ├── photo.tsx
     │   ├── site-footer.tsx
     │   └── site-header.tsx

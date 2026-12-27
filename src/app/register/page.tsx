@@ -1,6 +1,15 @@
-import { AuthPreview } from "@/components/auth-preview";
+import { DemoAuth } from "@/components/demo-auth";
 export const metadata = { title: "Create account" };
-export default async function RegisterPage({ searchParams }: { searchParams: Promise<{ role?: string }> }) {
+export default async function RegisterPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ role?: string }>;
+}) {
   const { role } = await searchParams;
-  return <AuthPreview mode="register" initialRole={role === "operator" ? "operator" : "buyer"} />;
+  return (
+    <DemoAuth
+      mode="register"
+      initialRole={role === "operator" ? "operator" : "buyer"}
+    />
+  );
 }

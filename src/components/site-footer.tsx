@@ -7,11 +7,15 @@ export function SiteFooter() {
       <div className="site-container grid gap-8 py-12 md:grid-cols-[2fr_1fr_1fr]">
         <div>
           <Brand />
-          <p className="mt-4 max-w-sm text-sm leading-6 text-muted-foreground">Connecting Bangladeshi farmer groups with households through fresh, traceable, pre-ordered harvests.</p>
+          <p className="mt-4 max-w-sm text-sm leading-6 text-muted-foreground">
+            Connecting Bangladeshi farmer groups with households through fresh,
+            traceable, pre-ordered harvests.
+          </p>
         </div>
         <div className="flex flex-col gap-3 text-sm">
           <h2 className="font-bold">Explore</h2>
           <Link href="/batches">Browse harvests</Link>
+          <Link href="/ai-assistant">Crop assistant</Link>
           <Link href="/about">How it works</Link>
         </div>
         <div className="flex flex-col gap-3 text-sm">
@@ -20,7 +24,9 @@ export function SiteFooter() {
           <Link href="/register?role=operator">Join as a farmer group</Link>
         </div>
       </div>
-      <div className="site-container border-t border-border py-5 text-xs text-muted-foreground">KrishiHaat · Frontend prototype using sample data</div>
+      <div className="site-container border-t border-border py-5 text-xs text-muted-foreground">
+        KrishiHaat · Frontend prototype using sample data
+      </div>
     </footer>
   );
 }

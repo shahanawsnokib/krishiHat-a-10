@@ -16,20 +16,20 @@ Open [http://localhost:3000](http://localhost:3000). If installation fails with 
 
 | Phase | Frontend deliverable | Status |
 | --- | --- | --- |
-| 01 | Next.js, TypeScript, Tailwind and shadcn/ui scaffold | Source present; installation and build pending |
-| 02 | Responsive navigation, homepage and public catalog | Source present; rendering and interaction verification pending |
-| 03 | Batch details, quantity validation and price estimate | Source present; browser verification pending |
-| 04 | Login, registration, Firebase authentication and role-aware navigation | UI preview present; real authentication pending |
-| 05 | Dashboard layout, account state and protected UI routes | Planned |
-| 06 | Buyer: orders, payment history and order tracking | Planned |
-| 07 | Operator: verification state, batch forms and batch management | Planned |
-| 08 | Admin: crop CRUD, users, verification and monitoring | Planned |
-| 09 | Payment handoff, result states and refund status | Planned |
-| 10 | Gemini assistant interface and operator description helper | Planned |
-| 11 | Dashboard charts and analytics presentation | Planned |
-| 12 | Accessibility, responsive checks, production build and deployment | Planned |
+| 01 | Next.js, TypeScript, Tailwind and shadcn/ui scaffold | Implemented |
+| 02 | Responsive navigation, homepage and public catalog | Implemented |
+| 03 | Batch details, quantity validation and price estimate | Implemented |
+| 04 | Login, registration and role-aware navigation | Browser-local demo; Firebase pending |
+| 05 | Dashboard layout, account state and protected UI routes | Browser-local demonstration |
+| 06 | Buyer: orders, payment history and order tracking | Browser-local demonstration |
+| 07 | Operator: verification state, batch forms and batch management | Browser-local demonstration |
+| 08 | Admin: crop CRUD, users, verification and monitoring | Browser-local demonstration |
+| 09 | Payment and refund states | Simulated; SSLCommerz pending |
+| 10 | Gemini assistant interface and operator description helper | Local rules/templates; Gemini pending |
+| 11 | Dashboard charts and analytics presentation | Derived from sample records |
+| 12 | Accessibility, responsive checks, production build and deployment | Verify after changes |
 
-Start with working public pages. Build new feature UI incrementally and replace mock behavior only when the actual service is available.
+The dashboard and assistant UI phases are now implemented as browser-local demonstrations. Real authentication, payment processing, backend data and AI integration remain pending. Use `npm test` to check demo lifecycle rules; run the normal verification commands after changes. Build new features incrementally and replace mock behavior only when the actual service is available.
 
 ## 3. Feature development routine
 
