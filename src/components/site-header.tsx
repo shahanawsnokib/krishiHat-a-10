@@ -6,7 +6,8 @@ import { ArrowUpRight, Menu, Sprout, X, LayoutDashboard } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { useDemo, logoutDemo } from "@/lib/demo-store";
+import { signOut } from "@/lib/auth-client";
+import { useDemo } from "@/lib/demo-store";
 import { dashboardPath } from "@/lib/demo-logic";
 
 const links = [
@@ -37,6 +38,16 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const { user } = useDemo();
+  const [logoutError, setLogoutError] = useState(false);
+  async function logOut() {
+    try {
+      const result = await signOut();
+      if (result.error) throw new Error("Logout failed");
+      setMenuOpen(false);
+    } catch {
+      setLogoutError(true);
+    }
+  }
   const active = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
   return (
@@ -69,7 +80,7 @@ export function SiteHeader() {
                   <LayoutDashboard className="size-4" /> Dashboard
                 </Link>
               </Button>
-              <Button variant="ghost" size="sm" onClick={logoutDemo}>
+              <Button variant="ghost" size="sm" onClick={logOut}>
                 Log out
               </Button>
             </>
@@ -98,6 +109,7 @@ export function SiteHeader() {
           {menuOpen ? <X /> : <Menu />}
         </Button>
       </div>
+      {logoutError && <p className="site-container py-2 text-sm text-red-700" role="alert">Could not log out. Try again.</p>}
       {menuOpen && (
         <nav
           id="mobile-navigation"
@@ -129,10 +141,7 @@ export function SiteHeader() {
               </Button>
               <Button
                 variant="outline"
-                onClick={() => {
-                  logoutDemo();
-                  setMenuOpen(false);
-                }}
+                onClick={logOut}
               >
                 Log out
               </Button>

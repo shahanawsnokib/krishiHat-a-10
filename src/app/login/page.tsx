@@ -1,10 +1,10 @@
-import { DemoAuth } from "@/components/demo-auth";
+import { AccountAuth } from "@/components/account-auth";
+
 export const metadata = { title: "Log in" };
-export default async function LoginPage({
-  searchParams,
-}: {
+
+export default async function LoginPage({ searchParams }: {
   searchParams: Promise<{ next?: string }>;
 }) {
   const { next } = await searchParams;
-  return <DemoAuth mode="login" nextPath={next} />;
+  return <AccountAuth nextPath={next} />;
 }

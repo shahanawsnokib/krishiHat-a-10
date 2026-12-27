@@ -3,6 +3,7 @@ import type {
   DemoBatch,
   DemoOrder,
   DemoState,
+  DemoUser,
   Role,
 } from "@/types/demo";
 
@@ -39,14 +40,14 @@ export function validateQuantity(batch: DemoBatch, quantity: number) {
   );
 }
 
-export function simulatePayment(state: DemoState, id: string): DemoState {
+export function simulatePayment(state: DemoState, id: string, buyerId = state.sessionId): DemoState {
   // This is a local simulation, not an SSLCommerz transaction.
   // Check the order and stock before changing either record.
   // An already paid order must not be paid twice or reduce the stock twice.
   const order = state.orders.find((item) => item.id === id);
   if (
     !order ||
-    state.sessionId !== order.buyerId ||
+    buyerId !== order.buyerId ||
     order.paymentStatus !== "Not paid" ||
     order.status !== "Awaiting payment"
   )
@@ -85,10 +86,10 @@ export function changeBatchStatus(
   state: DemoState,
   id: string,
   status: BatchStatus,
+  user: DemoUser | undefined = state.users.find((item) => item.id === state.sessionId),
 ): DemoState {
   // Only a verified sample operator who owns this batch can change it.
   const batch = state.batches.find((item) => item.id === id);
-  const user = state.users.find((item) => item.id === state.sessionId);
   if (
     !batch ||
     !user?.verified ||

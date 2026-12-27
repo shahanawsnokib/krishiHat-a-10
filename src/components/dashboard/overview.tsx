@@ -109,8 +109,8 @@ export function Overview({ user }: { user: DemoUser }) {
         <div className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900">
           <p className="font-semibold">Verification pending</p>
           <p className="mt-1">
-            An administrator must verify this demo farmer group before you can
-            publish or update harvests.
+            Your account is waiting for admin verification. You can create batches
+            after you are verified.
           </p>
         </div>
       )}

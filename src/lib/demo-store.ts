@@ -1,10 +1,11 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { authClient } from "@/lib/auth-client";
 import { demoSeed } from "@/lib/demo-data";
-import type { DemoState } from "@/types/demo";
+import type { DemoState, DemoUser } from "@/types/demo";
 
-// This is only a shared demo store. It does not authenticate anyone.
+// Sample data stays in browser storage. Better Auth supplies the signed-in account.
 // React's external-store hook allows all pages to see the same browser data.
 const key = "krishihaat-frontend-demo-v2";
 let cachedRaw: string | null = null;
@@ -61,9 +62,15 @@ export function useDemo() {
     browserSnapshot,
     serverHydration,
   );
-  // sessionId is simply the selected sample user's ID, not a secure token.
-  const user = state.users.find((item) => item.id === state.sessionId);
-  return { state, hydrated, user };
+  const session = authClient.useSession();
+  const profile = session.data?.user;
+  const role = profile?.role === "user" ? "buyer" : profile?.role;
+  const user: DemoUser | undefined = profile && !profile.disabled &&
+    (role === "buyer" || role === "operator" || role === "admin")
+    ? { id: profile.id, name: profile.name, role, district: profile.district || "Dhaka",
+        group: profile.farmName ?? profile.group ?? undefined, verified: profile.isVerified === true || profile.verified === true }
+    : undefined;
+  return { state, hydrated: hydrated && !session.isPending, user };
 }
 
 // Each UI action passes a function that receives the current demo data.
@@ -79,20 +86,6 @@ export function updateDemo(update: (state: DemoState) => DemoState) {
   listeners.forEach((listener) => listener());
 }
 
-export function loginDemo(id: string) {
-  // Select an existing sample account. No password, Firebase request or JWT is used.
-  // When real authentication is added, replace this with the auth provider's sign-in.
-  updateDemo((state) => {
-    if (!state.users.some((user) => user.id === id))
-      throw new Error("Demo account not found.");
-    return { ...state, sessionId: id };
-  });
-}
-
-// Logging out clears the selected sample account, while leaving demo orders intact.
-export function logoutDemo() {
-  updateDemo((state) => ({ ...state, sessionId: null }));
-}
 // Reset removes local demo changes and restores the original sample records.
 export function resetDemo() {
   updateDemo(() => demoSeed);

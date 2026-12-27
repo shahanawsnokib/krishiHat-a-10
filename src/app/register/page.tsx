@@ -1,15 +1,10 @@
-import { DemoAuth } from "@/components/demo-auth";
+import { AccountAuth } from "@/components/account-auth";
+
 export const metadata = { title: "Create account" };
-export default async function RegisterPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ role?: string }>;
+
+export default async function RegisterPage({ searchParams }: {
+  searchParams: Promise<{ role?: string; next?: string }>;
 }) {
-  const { role } = await searchParams;
-  return (
-    <DemoAuth
-      mode="register"
-      initialRole={role === "operator" ? "operator" : "buyer"}
-    />
-  );
+  const { role, next } = await searchParams;
+  return <AccountAuth register nextPath={next} initialRole={role === "operator" ? "operator" : "buyer"} />;
 }

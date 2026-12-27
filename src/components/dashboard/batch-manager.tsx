@@ -453,7 +453,7 @@ export function OperatorBatchDetail({
     )
       return;
     try {
-      updateDemo((current) => changeBatchStatus(current, id, status));
+      updateDemo((current) => changeBatchStatus(current, id, status, user));
       setMessage("Demo batch and order statuses updated.");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Could not update.");

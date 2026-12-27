@@ -51,7 +51,7 @@ export function OrdersView({
     // The shared simulation checks ownership, stock, price and payment status.
     // It does not contact SSLCommerz or process any real money.
     try {
-      updateDemo((current) => simulatePayment(current, id));
+      updateDemo((current) => simulatePayment(current, id, user.id));
       setMessage("Demo payment recorded. No real money was collected.");
     } catch (error) {
       setMessage(

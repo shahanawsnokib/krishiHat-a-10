@@ -11,6 +11,7 @@ import {
   cell,
   field,
 } from "@/components/dashboard/dashboard-ui";
+import { authClient } from "@/lib/auth-client";
 import { useDemo, updateDemo, demoId } from "@/lib/demo-store";
 import { categories } from "@/lib/harvest-data";
 import type { CropCategory } from "@/types/harvest";
@@ -335,22 +336,21 @@ export function ProfileView({ user }: { user: DemoUser }) {
   const [name, setName] = useState(user.name);
   const [district, setDistrict] = useState(user.district);
   const [message, setMessage] = useState("");
-  function save(event: FormEvent<HTMLFormElement>) {
+  async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!name.trim()) return;
-    updateDemo((current) => ({
-      ...current,
-      users: current.users.map((item) =>
-        item.id === user.id ? { ...item, name: name.trim(), district } : item,
-      ),
-    }));
-    setMessage("Local demo profile saved.");
+    try {
+      const { error } = await authClient.updateUser({ name: name.trim(), district });
+      setMessage(error ? "Could not save your profile. Try again." : "Profile saved.");
+    } catch {
+      setMessage("Could not save your profile. Try again.");
+    }
   }
   return (
     <>
       <PageHeading
         title="My profile"
-        description="Manage your sample account details."
+        description="Update your account details."
       />
       <Panel className="max-w-2xl">
         <form className="space-y-5" onSubmit={save}>
@@ -388,7 +388,7 @@ export function ProfileView({ user }: { user: DemoUser }) {
               </div>
             </div>
           )}
-          <Button type="submit">Save demo profile</Button>
+          <Button type="submit">Save profile</Button>
           {message && (
             <p role="status" className="rounded-xl bg-muted p-3 text-sm">
               {message}

@@ -1,10 +1,10 @@
 "use client";
 
 // The shared shell provides dashboard navigation and the signed-out view.
-// It renders different navigation links for each sample role, not real permissions.
+// The signed-in role determines dashboard navigation. Server routes enforce permissions.
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowLeft,
   LayoutDashboard,
@@ -24,7 +24,8 @@ import {
 } from "lucide-react";
 import { Brand } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
-import { useDemo, logoutDemo, resetDemo } from "@/lib/demo-store";
+import { signOut } from "@/lib/auth-client";
+import { useDemo, resetDemo } from "@/lib/demo-store";
 import { cn } from "@/lib/utils";
 import type { Role } from "@/types/demo";
 
@@ -60,6 +61,10 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const router = useRouter();
   const [mobile, setMobile] = useState(false);
+  const [logoutError, setLogoutError] = useState(false);
+  useEffect(() => {
+    if (hydrated && !user) router.replace(`/login?next=${encodeURIComponent(path)}`);
+  }, [hydrated, path, router, user]);
   if (!hydrated)
     return (
       <main className="grid min-h-screen place-items-center text-sm text-muted-foreground">
@@ -71,20 +76,25 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
       <main className="grid min-h-screen place-items-center p-5">
         <div className="max-w-sm text-center">
           <Brand />
-          <h1 className="mt-8 text-2xl font-bold">Choose a demo account</h1>
+          <h1 className="mt-8 text-2xl font-bold">Sign in to KrishiHaat</h1>
           <p className="mt-3 text-sm text-muted-foreground">
-            Log in to explore the buyer, operator and admin dashboards.
+            Log in to open your dashboard.
           </p>
           <Button asChild className="mt-6">
-            <Link href="/login">Continue to login</Link>
+            <Link href={`/login?next=${encodeURIComponent(path)}`}>Continue to login</Link>
           </Button>
         </div>
       </main>
     );
   const base = "/dashboard/" + user.role;
-  function signOut() {
-    logoutDemo();
-    router.push("/");
+  async function logOut() {
+    try {
+      const result = await signOut();
+      if (result.error) throw new Error("Logout failed");
+      router.replace("/login");
+    } catch {
+      setLogoutError(true);
+    }
   }
   const sidebar = (
     <>
@@ -141,14 +151,9 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
         >
           <ArrowLeft className="size-5" /> Back to website
         </Link>
-        <Link
-          href="/login"
-          className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-muted-foreground hover:bg-muted"
-        >
-          <Users className="size-5" /> Switch demo role
-        </Link>
+        {logoutError && <p role="alert" className="text-sm text-red-700">Could not log out. Try again.</p>}
         <button
-          onClick={signOut}
+          onClick={logOut}
           className="flex items-center gap-3 rounded-xl px-3 py-3 text-left text-sm text-muted-foreground hover:bg-muted"
         >
           <LogOut className="size-5" /> Log out
@@ -198,7 +203,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
               {roleTitle(user.role)}
             </p>
             <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">
-              Frontend demo
+              Sample dashboard data
             </span>
           </div>
           <div className="flex items-center gap-3">
