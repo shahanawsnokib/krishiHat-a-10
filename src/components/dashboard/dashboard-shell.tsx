@@ -5,6 +5,8 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { toast } from "sonner";
+import { saveAuthNotice } from "@/components/auth-notice";
 import {
   ArrowLeft,
   LayoutDashboard,
@@ -91,9 +93,11 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
     try {
       const result = await signOut();
       if (result.error) throw new Error("Logout failed");
+      saveAuthNotice("Signed out.");
       router.replace("/login");
     } catch {
       setLogoutError(true);
+      toast.error("Could not log out. Try again.");
     }
   }
   const sidebar = (

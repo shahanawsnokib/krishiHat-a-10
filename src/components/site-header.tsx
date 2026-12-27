@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, Sprout, X, LayoutDashboard } from "lucide-react";
 import { useState } from "react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { ProfileAvatar } from "@/components/profile-avatar";
 import { cn } from "@/lib/utils";
@@ -45,8 +46,10 @@ export function SiteHeader() {
       const result = await signOut();
       if (result.error) throw new Error("Logout failed");
       setMenuOpen(false);
+      toast.success("Signed out.");
     } catch {
       setLogoutError(true);
+      toast.error("Could not log out. Try again.");
     }
   }
   const active = (href: string) =>

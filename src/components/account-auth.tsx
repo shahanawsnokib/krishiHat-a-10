@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { saveAuthNotice } from "@/components/auth-notice";
@@ -14,7 +15,6 @@ export function AccountAuth({ register = false, initialRole = "buyer", nextPath 
   nextPath?: string;
 }) {
   const [role, setRole] = useState(initialRole);
-  const [error, setError] = useState("");
   const [passwordError, setPasswordError] = useState("");
   const [busy, setBusy] = useState(false);
   const session = authClient.useSession();
@@ -29,14 +29,13 @@ export function AccountAuth({ register = false, initialRole = "buyer", nextPath 
   }
 
   async function signInWithGoogle() {
-    setError("");
     setBusy(true);
     try {
       const callbackURL = new URL(safeNext || "/dashboard/user", window.location.origin).href;
       const { error: googleError } = await authClient.signIn.social({ provider: "google", callbackURL });
-      if (googleError) setError("Google sign-in is unavailable. Use email and password.");
+      if (googleError) toast.error("Google sign-in is unavailable. Use email and password.");
     } catch {
-      setError("Could not start Google sign-in. Try again.");
+      toast.error("Could not start Google sign-in. Try again.");
     } finally {
       setBusy(false);
     }
@@ -44,7 +43,6 @@ export function AccountAuth({ register = false, initialRole = "buyer", nextPath 
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setError("");
     setPasswordError("");
     setBusy(true);
     const fields = new FormData(event.currentTarget);
@@ -63,18 +61,18 @@ export function AccountAuth({ register = false, initialRole = "buyer", nextPath 
           })
         : await authClient.signIn.email({ email, password });
       if (result.error) {
-        setError(result.error.message || "Could not sign in. Try again.");
+        toast.error(result.error.message || (register ? "Could not register. Try again." : "Could not sign in. Try again."));
         return;
       }
       const profile = await requestProtectedApi("/api/users/me");
       if (!profile.ok) {
-        setError("Could not open your account. Please sign in again.");
+        toast.error("Could not open your account. Please sign in again.");
         return;
       }
       saveAuthNotice(register ? "Account created." : "Signed in successfully.");
       window.location.assign(safeNext || dashboardFor(result.data?.user.role));
     } catch {
-      setError("Could not reach the sign-in service. Try again.");
+      toast.error("Could not reach the sign-in service. Try again.");
     } finally {
       setBusy(false);
     }
@@ -123,7 +121,6 @@ export function AccountAuth({ register = false, initialRole = "buyer", nextPath 
                   {!register && (
                     <Link className="inline-block text-sm font-medium text-primary underline" href="/forgot-password">Forgot password?</Link>
                   )}
-                  {error && <p role="alert" className="fixed bottom-5 right-5 z-50 max-w-sm rounded-xl bg-red-700 px-4 py-3 text-sm text-white shadow-lg">{error}</p>}
                   <Button type="submit" disabled={busy}>{busy ? "Please wait…" : register ? "Create account" : "Log in"}</Button>
                 </form>
                 <Button type="button" variant="outline" disabled={busy} className="mt-4 w-full" onClick={signInWithGoogle}>Continue with Google</Button>
