@@ -8,15 +8,17 @@ import {
   Sprout,
 } from "lucide-react";
 import { Photo } from "@/components/photo";
+import { SandboxCheckout } from "@/components/sandbox-checkout";
+import type { DemoBatch } from "@/types/demo";
 import { DemoOrderEstimate } from "@/components/demo-order-estimate";
 import { formatHarvestDate } from "@/lib/harvest-data";
 import { useDemo } from "@/lib/demo-store";
 import { batchLabel } from "@/lib/demo-logic";
-export function BatchDetails({ id }: { id: string }) {
+export function BatchDetails({ id, serverBatch }: { id: string; serverBatch?: DemoBatch }) {
   // The dynamic route gives us the ID, and the demo store supplies the batch.
   // Wait for hydration before assuming a browser-local batch does not exist.
   const { state, hydrated } = useDemo();
-  const batch = state.batches.find((item) => item.id === id);
+  const batch = serverBatch ?? state.batches.find((item) => item.id === id);
   if (!batch)
     return (
       <section className="site-container py-20 text-center">
@@ -84,7 +86,7 @@ export function BatchDetails({ id }: { id: string }) {
               <dd className="mt-1 font-semibold">{batch.operator}</dd>
             </div>
           </dl>
-          <DemoOrderEstimate key={batch.id} batch={batch} />
+          {serverBatch ? <SandboxCheckout key={batch.id} batch={batch} /> : <DemoOrderEstimate key={batch.id} batch={batch} />}
         </div>
       </div>
     </section>
