@@ -36,19 +36,19 @@ export function CropAssistant() {
     }
   }
 
-  return <section className="site-container py-12">
-    <div className="mx-auto max-w-2xl space-y-5 rounded-3xl border border-border bg-card p-6 sm:p-9">
-      <h1 className="display-type flex items-center gap-3 text-3xl font-bold"><Sparkles className="size-6 text-primary" /> Harvest Assistant</h1>
+  return <section className="site-container py-8 sm:py-12">
+    <div className="mx-auto max-w-2xl space-y-5 rounded-3xl border border-border bg-card p-4 sm:p-9">
+      <h1 className="display-type flex items-center gap-3 text-2xl font-bold sm:text-3xl"><Sparkles className="size-6 shrink-0 text-primary" /> Harvest Assistant</h1>
       <p className="text-sm text-muted-foreground">Ask Gemini about open KrishiHaat harvests, quantities, or your budget.</p>
       {!hydrated ? <p role="status">Checking your account…</p>
       : !user ? <Button asChild><Link href="/login?next=%2Fai-assistant">Log in to ask</Link></Button>
       : user.role !== "buyer" ? <p>The Harvest Assistant is available to buyers.</p>
-      : <form onSubmit={ask} className="flex flex-wrap gap-3">
-        <Input className="min-w-48 flex-1" aria-label="Harvest question" placeholder="Can I pre-order 10 kg of mango?" value={question} onChange={e => setQuestion(e.target.value)} maxLength={500} required />
+      : <form onSubmit={ask} className="grid gap-3 sm:flex">
+        <Input className="flex-1" aria-label="Harvest question" placeholder="Can I pre-order 10 kg of mango?" value={question} onChange={e => setQuestion(e.target.value)} maxLength={500} required />
         <Button type="submit" disabled={loading}>{loading ? "Thinking…" : "Ask Gemini"}</Button>
       </form>}
       {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
-      {answer && <p role="status" className="whitespace-pre-wrap rounded-xl bg-muted p-4 text-sm leading-7">{answer}</p>}
+      {answer && <p role="status" className="wrap-anywhere whitespace-pre-wrap rounded-xl bg-muted p-4 text-sm leading-7">{answer}</p>}
     </div>
   </section>;
 }

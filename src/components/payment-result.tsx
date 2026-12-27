@@ -58,8 +58,8 @@ export function PaymentResult({ orderId, result }: { orderId: string; result: "s
     : result === "fail" ? "Checkout did not complete"
     : "Checking payment";
   return (
-    <section className="site-container py-14">
-      <div className="mx-auto max-w-xl space-y-4 rounded-3xl border border-border bg-card p-8">
+    <section className="site-container py-8 sm:py-14">
+      <div className="mx-auto max-w-xl space-y-4 wrap-anywhere rounded-3xl border border-border bg-card p-5 sm:p-8">
         <h1 className="display-type text-3xl font-bold">{heading}</h1>
         <p className="text-sm text-muted-foreground">SSLCommerz sandbox checkout uses test payments.</p>
         {(isPending || (signedIn && validId && !lookup)) && <p role="status">Loading order…</p>}
@@ -74,7 +74,7 @@ export function PaymentResult({ orderId, result }: { orderId: string; result: "s
           <dt className="font-semibold">Payment status</dt><dd>{order.paymentStatus}</dd>
           <dt className="font-semibold">Transaction</dt><dd>{order.transactionId}</dd>
         </dl>}
-        <div className="flex flex-wrap gap-3">
+        <div className="grid gap-3 sm:flex sm:flex-wrap">
           {result !== "success" && <Button asChild><Link href={backToBatch || "/batches"}>{backToBatch ? "Back to batch" : "Browse harvests"}</Link></Button>}
           <Button variant="outline" asChild><Link href="/dashboard/user/orders">My orders</Link></Button>
         </div>

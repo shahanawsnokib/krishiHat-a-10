@@ -79,8 +79,8 @@ export function AccountAuth({ register = false, initialRole = "buyer", nextPath 
   }
 
   return (
-    <main className="site-container py-14">
-      <section className="mx-auto max-w-lg rounded-3xl border border-border bg-card p-6 sm:p-9">
+    <main className="site-container py-8 sm:py-14">
+      <section className="mx-auto max-w-lg rounded-3xl border border-border bg-card p-5 sm:p-9">
         <h1 className="display-type text-3xl font-bold">{register ? "Create an account" : "Welcome back"}</h1>
         {session.isPending ? <p className="mt-5" role="status">Checking your session…</p>
           : session.data?.user && !session.data.user.disabled
@@ -121,7 +121,7 @@ export function AccountAuth({ register = false, initialRole = "buyer", nextPath 
                   {!register && (
                     <Link className="inline-block text-sm font-medium text-primary underline" href="/forgot-password">Forgot password?</Link>
                   )}
-                  <Button type="submit" disabled={busy}>{busy ? "Please wait…" : register ? "Create account" : "Log in"}</Button>
+                    <Button type="submit" className="w-full" disabled={busy}>{busy ? "Please wait…" : register ? "Create account" : "Log in"}</Button>
                 </form>
                 <Button type="button" variant="outline" disabled={busy} className="mt-4 w-full" onClick={signInWithGoogle}>Continue with Google</Button>
                 <Link className="mt-6 inline-block text-sm font-medium text-primary underline" href={(register ? "/login" : "/register") + (safeNext ? `?next=${encodeURIComponent(safeNext)}` : "")}>

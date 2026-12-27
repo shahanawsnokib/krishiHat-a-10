@@ -60,8 +60,8 @@ export function PasswordRecovery(props: Props) {
 
   const missingToken = props.mode === "reset" && !props.token;
   return (
-    <main className="site-container py-14">
-      <section className="mx-auto max-w-lg rounded-3xl border border-border bg-card p-6 sm:p-9">
+    <main className="site-container py-8 sm:py-14">
+      <section className="mx-auto max-w-lg rounded-3xl border border-border bg-card p-5 sm:p-9">
         <h1 className="display-type text-3xl font-bold">{request ? "Forgot password?" : "Reset password"}</h1>
         {sent ? (
           <p className="mt-4 text-sm" role="status">If that email has an account, check your inbox or spam folder for a reset link.</p>
@@ -87,7 +87,7 @@ export function PasswordRecovery(props: Props) {
               </>
             )}
             {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-            <Button type="submit" disabled={busy}>{busy ? "Please wait…" : request ? "Send reset link" : "Save new password"}</Button>
+            <Button type="submit" className="w-full sm:w-auto" disabled={busy}>{busy ? "Please wait…" : request ? "Send reset link" : "Save new password"}</Button>
           </form>
         )}
         {!request && !missingToken && <Link className="mt-5 block text-sm text-primary underline" href="/forgot-password">Request a new link</Link>}

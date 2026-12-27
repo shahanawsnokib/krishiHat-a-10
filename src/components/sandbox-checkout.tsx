@@ -82,7 +82,7 @@ export function SandboxCheckout({ batch }: { batch: DemoBatch }) {
           <Input type="number" min={batch.minimumOrderKg} max={availableKg(batch)} value={quantity} disabled={Boolean(orderId)} required onChange={e => setQuantity(e.target.value)} />
         </label>
         <label className="block space-y-2 text-sm font-medium">Delivery district
-          <select name="district" defaultValue={user.district} disabled={Boolean(orderId)} className="h-11 w-full rounded-xl border border-border bg-background px-3">
+          <select name="district" defaultValue={user.district} disabled={Boolean(orderId)} className="h-11 w-full min-w-0 rounded-xl border border-border bg-background px-3 text-base sm:text-sm">
             {districts.map(district => <option key={district}>{district}</option>)}
           </select>
         </label>
@@ -97,7 +97,7 @@ export function SandboxCheckout({ batch }: { batch: DemoBatch }) {
         </label>
         <p className="text-sm font-semibold">Estimated total {valid ? formatPrice(Number(quantity) * batch.pricePerKg + batch.deliveryCharge) : "—"}</p>
         {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
-        <Button type="submit" disabled={busy || !valid}>{busy ? "Opening checkout…" : "Continue to sandbox payment"}</Button>
+        <Button type="submit" className="w-full sm:w-auto" disabled={busy || !valid}>{busy ? "Opening checkout…" : "Continue to sandbox payment"}</Button>
       </form>}
   </section>;
 }
