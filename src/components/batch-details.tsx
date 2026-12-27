@@ -34,21 +34,21 @@ export function BatchDetails({ id, serverBatch }: { id: string; serverBatch?: De
       </section>
     );
   return (
-    <section className="site-container py-10">
+    <section className="site-container py-6 sm:py-10">
       <Link
         href="/batches"
         className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-primary"
       >
         <ArrowLeft className="size-4" /> Back to harvests
       </Link>
-      <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr]">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-8">
         <Photo
           src={batch.image}
           alt={batch.crop + " illustrative photo"}
           className="aspect-[4/3] rounded-3xl"
           priority
         />
-        <div>
+        <div className="min-w-0 wrap-anywhere">
           <div className="mb-3 flex flex-wrap gap-2 text-sm font-semibold text-primary">
             <span>{batch.category}</span>
             <span>·</span>

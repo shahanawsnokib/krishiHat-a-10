@@ -15,27 +15,29 @@ export function HarvestCard({ batch }: { batch: DemoBatch }) {
     Math.round((batch.bookedKg / batch.totalKg) * 100),
   );
   return (
-    <Card className="group flex flex-col transition-shadow hover:shadow-lg hover:shadow-[#28583e]/8">
+    <Card className="group flex min-w-0 flex-col transition-shadow hover:shadow-lg hover:shadow-[#28583e]/8">
       <Link href={"/batches/" + batch.id} className="relative block">
         <Photo
           src={batch.image}
           alt={batch.crop + " illustrative photo"}
           className="aspect-[16/10]"
         />
-        <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-primary">
+        <div className="absolute inset-x-3 top-3 flex flex-wrap items-start justify-between gap-2">
+        <span className="rounded-full bg-white/95 px-2.5 py-1.5 text-xs font-bold text-primary">
           {batch.category}
         </span>
-        <span className="absolute right-3 top-3 rounded-full bg-primary px-3 py-1.5 text-xs font-semibold text-white">
+        <span className="rounded-full bg-primary px-2.5 py-1.5 text-xs font-semibold text-white">
           {batchLabel(batch) === "Open" ? "Pre-order open" : batchLabel(batch)}
         </span>
+        </div>
       </Link>
       <CardContent className="flex flex-1 flex-col gap-4">
         <div>
           <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-            <ShieldCheck className="size-4 text-primary" />
-            {batch.operator}
+            <ShieldCheck className="size-4 shrink-0 text-primary" />
+            <span className="min-w-0 wrap-anywhere">{batch.operator}</span>
           </div>
-          <h3 className="mt-2 text-lg font-bold leading-tight">
+          <h3 className="mt-2 wrap-anywhere text-lg font-bold leading-tight">
             <Link href={"/batches/" + batch.id}>{batch.title}</Link>
           </h3>
         </div>
@@ -50,7 +52,7 @@ export function HarvestCard({ batch }: { batch: DemoBatch }) {
           </span>
         </div>
         <div className="mt-auto">
-          <div className="flex justify-between text-xs text-muted-foreground">
+          <div className="flex flex-wrap justify-between gap-1 text-xs text-muted-foreground">
             <span>{batch.bookedKg.toLocaleString()} kg booked</span>
             <span className="font-medium text-primary">
               {available.toLocaleString()} kg left
@@ -70,7 +72,7 @@ export function HarvestCard({ batch }: { batch: DemoBatch }) {
             />
           </div>
         </div>
-        <div className="flex items-center justify-between gap-3 border-t border-border pt-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
           <p>
             <span className="text-2xl font-bold tracking-tight text-primary">
               {formatPrice(batch.pricePerKg)}

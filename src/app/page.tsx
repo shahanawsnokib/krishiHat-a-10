@@ -39,14 +39,14 @@ const steps = [
 export default function HomePage() {
   return (
     <>
-      <section className="site-container pt-8 md:pt-12">
-        <Reveal className="grid overflow-hidden rounded-[2rem] bg-[#244d36] text-white md:grid-cols-[1.05fr_1fr]">
-          <div className="flex flex-col justify-center px-6 py-12 sm:px-10 md:px-12 lg:py-16">
+      <section className="site-container pt-5 sm:pt-8 md:pt-12">
+        <Reveal className="grid overflow-hidden rounded-3xl bg-[#244d36] text-white md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+          <div className="flex min-w-0 flex-col justify-center px-5 py-8 sm:px-9 sm:py-12 md:px-8 lg:px-12 lg:py-16">
             <p className="mb-5 flex items-center gap-2 text-sm font-medium text-[#dfedc7]">
               <span className="size-2 rounded-full bg-accent" /> From
               Bangladeshi farms
             </p>
-            <h1 className="display-type max-w-xl text-[clamp(2.5rem,5vw,4.6rem)] font-bold leading-[1.02]">
+            <h1 className="display-type max-w-xl text-[clamp(2rem,5.5vw,4.6rem)] font-bold leading-[1.04]">
               Fresh from the farm.{" "}
               <span className="text-accent">Yours before harvest.</span>
             </h1>
@@ -54,7 +54,7 @@ export default function HomePage() {
               Book seasonal produce directly from farmer groups. A fairer price
               for farmers, a fresher harvest for your home.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-7 grid gap-3 min-[440px]:flex min-[440px]:flex-wrap">
               <Button asChild variant="accent" size="lg">
                 <Link href="/batches">
                   Explore harvests <ArrowRight className="size-4" />
@@ -62,13 +62,13 @@ export default function HomePage() {
               </Button>
               <Link
                 href="/register?role=operator"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-5 py-3 text-sm font-semibold hover:bg-white/10"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/30 px-5 py-3 text-center text-sm font-semibold hover:bg-white/10"
               >
                 Sell your harvest
               </Link>
             </div>
           </div>
-          <div className="relative min-h-[290px] md:min-h-[500px]">
+          <div className="relative min-h-52 sm:min-h-72 md:min-h-96">
             <Photo
               priority
               src="https://www.tbsnews.net/sites/default/files/styles/amp_metadata_content_image_min_696px_wide/public/images/2021/08/06/paddy_field.jpg"
@@ -76,7 +76,7 @@ export default function HomePage() {
               className="absolute inset-0 h-full"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/45 to-transparent" />
-            <div className="absolute bottom-6 left-6 right-6 flex items-center gap-3 rounded-2xl bg-white/95 p-4 text-foreground sm:left-auto sm:max-w-64">
+            <div className="absolute inset-x-3 bottom-3 flex items-center gap-3 rounded-2xl bg-white/95 p-3 text-foreground sm:inset-x-auto sm:right-6 sm:bottom-6 sm:max-w-64 sm:p-4">
               <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-muted text-primary">
                 <Handshake className="size-6" />
               </div>
@@ -93,9 +93,9 @@ export default function HomePage() {
       <section className="site-container -mt-0">
         <form
           action="/batches"
-          className="mt-7 flex gap-2 rounded-2xl border border-border bg-white p-2 sm:max-w-[660px]"
+          className="mt-5 grid gap-2 rounded-2xl border border-border bg-card p-2 sm:mt-7 sm:flex sm:max-w-[660px]"
         >
-          <div className="relative flex-1">
+          <div className="relative min-w-0 flex-1">
             <Search className="absolute left-3 top-1/2 size-5 -translate-y-1/2 text-muted-foreground" />
             <Input
               name="q"
@@ -134,7 +134,7 @@ export default function HomePage() {
           <h2 className="display-type text-center text-3xl font-bold md:text-4xl">
             From field to doorstep
           </h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-4">
+          <div className="mt-7 grid gap-4 sm:mt-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
             {steps.map(({ icon: Icon, title, description }) => (
               <div
                 key={title}
@@ -151,7 +151,7 @@ export default function HomePage() {
         </div>
       </section>
       <section className="site-container pt-14">
-        <div className="flex flex-col justify-between gap-6 rounded-3xl border border-border bg-card p-7 md:flex-row md:items-center md:p-9">
+        <div className="flex flex-col justify-between gap-5 rounded-3xl border border-border bg-card p-5 sm:p-7 md:flex-row md:items-center lg:p-9">
           <div className="flex items-start gap-4">
             <div className="grid size-12 shrink-0 place-items-center rounded-2xl bg-muted text-primary">
               <Sparkles />
@@ -174,7 +174,7 @@ export default function HomePage() {
         </div>
       </section>
       <section className="site-container pt-14">
-        <div className="flex flex-col justify-between gap-6 rounded-3xl bg-[#f1e5ca] p-7 md:flex-row md:items-center md:p-10">
+        <div className="flex flex-col justify-between gap-5 rounded-3xl bg-[#f1e5ca] p-5 sm:p-7 md:flex-row md:items-center lg:p-10">
           <div>
             <ShieldCheck className="mb-3 size-8 text-primary" />
             <h2 className="display-type text-3xl font-bold">
