@@ -69,6 +69,7 @@ npm run build
 The verification record includes Google sign-in in Chrome, live API access for all three roles, dashboard totals reconciled with MongoDB, and a completed SSLCommerz sandbox payment. Payment failure/cancellation callbacks and competing payments were tested with isolated fixtures. Live reset-email delivery to a recipient has yet to be confirmed. Footer details and crop images are illustrative where sample data is used.
 
 - [Frontend structure](docs/PROJECT_STRUCTURE.md)
+- [Frontend code map by feature](docs/CODE_MAP.md)
 - [Development and release workflow](docs/WORKFLOW.md)
 - [Better Auth and password recovery](docs/BETTER_AUTH_SETUP.md)
 - [Beginner’s guide](docs/BEGINNER_GUIDE.md)

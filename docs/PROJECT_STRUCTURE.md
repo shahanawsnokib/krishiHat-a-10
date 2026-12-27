@@ -1,5 +1,7 @@
 # Frontend structure
 
+To find the files behind a particular screen, start with the [frontend code map](CODE_MAP.md).
+
 | Path | Responsibility |
 | --- | --- |
 | `src/app/` | Public pages, auth and recovery routes, dashboard route groups, payment returns, and shared layouts. |
