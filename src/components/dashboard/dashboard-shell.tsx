@@ -22,6 +22,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Brand } from "@/components/site-header";
+import { ProfileAvatar } from "@/components/profile-avatar";
 import { Button } from "@/components/ui/button";
 import { signOut } from "@/lib/auth-client";
 import { useDemo } from "@/lib/demo-store";
@@ -207,13 +208,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           </div>
           <div className="flex items-center gap-3">
             <Link href="/dashboard/profile" className="flex items-center gap-2">
-              <span className="grid size-10 place-items-center rounded-full bg-primary text-sm font-bold text-white">
-                {user.name
-                  .split(" ")
-                  .slice(0, 2)
-                  .map((part) => part[0])
-                  .join("")}
-              </span>
+              <ProfileAvatar user={user} />
               <span className="hidden text-sm font-semibold sm:block">
                 {user.name}
                 <span className="block text-xs font-normal capitalize text-muted-foreground">

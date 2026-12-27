@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, Sprout, X, LayoutDashboard } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { ProfileAvatar } from "@/components/profile-avatar";
 import { cn } from "@/lib/utils";
 import { signOut } from "@/lib/auth-client";
 import { useDemo } from "@/lib/demo-store";
@@ -50,6 +51,21 @@ export function SiteHeader() {
   }
   const active = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
+  const accountMenu = user && (
+    <details className="relative">
+      <summary className="flex cursor-pointer list-none items-center gap-2 rounded-full focus-visible:outline-2 focus-visible:outline-primary" aria-label="Open account menu">
+        <ProfileAvatar user={user} />
+      </summary>
+      <div className="absolute right-0 z-50 mt-2 grid min-w-48 gap-2 rounded-xl border border-border bg-background p-3 shadow-lg">
+        <p className="break-words text-sm font-semibold">{user.name}</p>
+        <span className="w-fit rounded-full bg-muted px-2 py-1 text-xs capitalize">{user.role === "buyer" ? "User" : user.role}</span>
+        <Button asChild variant="ghost" className="justify-start">
+          <Link href={dashboardPath(user.role)}><LayoutDashboard className="size-4" /> Dashboard</Link>
+        </Button>
+        <Button variant="ghost" className="justify-start" onClick={logOut}>Log out</Button>
+      </div>
+    </details>
+  );
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
       <div className="site-container flex h-[76px] items-center justify-between gap-5">
@@ -74,16 +90,7 @@ export function SiteHeader() {
         </nav>
         <div className="hidden items-center gap-2 lg:flex">
           {user ? (
-            <>
-              <Button asChild>
-                <Link href={dashboardPath(user.role)}>
-                  <LayoutDashboard className="size-4" /> Dashboard
-                </Link>
-              </Button>
-              <Button variant="ghost" size="sm" onClick={logOut}>
-                Log out
-              </Button>
-            </>
+            accountMenu
           ) : (
             <>
               <Button asChild variant="ghost">
@@ -97,6 +104,8 @@ export function SiteHeader() {
             </>
           )}
         </div>
+        <div className="flex items-center gap-2 lg:hidden">
+        {accountMenu}
         <Button
           variant="ghost"
           size="icon"
@@ -108,6 +117,7 @@ export function SiteHeader() {
         >
           {menuOpen ? <X /> : <Menu />}
         </Button>
+        </div>
       </div>
       {logoutError && <p className="site-container py-2 text-sm text-red-700" role="alert">Could not log out. Try again.</p>}
       {menuOpen && (

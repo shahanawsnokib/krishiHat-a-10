@@ -21,6 +21,7 @@ export interface DemoUser {
   district: string;
   group?: string;
   email?: string;
+  image?: string;
   phone?: string;
   address?: string;
   verified: boolean;

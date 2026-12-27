@@ -68,7 +68,7 @@ export function useDemo() {
   const user: DemoUser | undefined = profile && !profile.disabled &&
     (role === "buyer" || role === "operator" || role === "admin")
     ? { id: profile.id, name: profile.name, role, district: profile.district || "Dhaka",
-        email: profile.email, phone: profile.phone ?? undefined, address: profile.address ?? undefined,
+        email: profile.email, image: profile.image ?? undefined, phone: profile.phone ?? undefined, address: profile.address ?? undefined,
         group: profile.farmName ?? profile.group ?? undefined, verified: profile.isVerified === true || profile.verified === true }
     : undefined;
   return { state, hydrated: hydrated && !session.isPending, user };
