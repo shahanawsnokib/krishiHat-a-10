@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { authClient, requestProtectedApi } from "@/lib/auth-client";
 import { formatPrice } from "@/lib/utils";
@@ -13,6 +14,7 @@ type Order = {
   transactionId: string;
   status: string;
   paymentStatus: string;
+  batchId?: string;
 };
 
 export function PaymentResult({ orderId, result }: { orderId: string; result: "success" | "fail" | "cancel" }) {
@@ -39,6 +41,17 @@ export function PaymentResult({ orderId, result }: { orderId: string; result: "s
   }, [signedIn, validId, orderId]);
 
   const order = lookup?.order;
+  useEffect(() => {
+    if (!order) return;
+    const id = "payment-" + order.transactionId;
+    if (order.paymentStatus === "Paid") toast.success("Payment confirmed.", { id });
+    else if (order.paymentStatus === "Refund pending") toast.warning("Refund pending. Check My orders for updates.", { id });
+    else if (order.paymentStatus === "Review pending") toast.warning("Payment is under review.", { id });
+    else if (order.status === "Failed" && result === "fail") toast.error("Checkout did not complete.", { id });
+    else if (order.status === "Failed" && result === "cancel") toast.info("Checkout cancelled.", { id });
+  }, [order, result]);
+
+  const backToBatch = order?.batchId && /^[a-f\d]{24}$/i.test(order.batchId) ? "/batches/" + order.batchId : null;
   const heading = order?.paymentStatus === "Paid" ? "Payment confirmed"
     : order?.paymentStatus === "Refund pending" ? "Refund pending"
     : result === "cancel" ? "Checkout cancelled"
@@ -52,13 +65,19 @@ export function PaymentResult({ orderId, result }: { orderId: string; result: "s
         {(isPending || (signedIn && validId && !lookup)) && <p role="status">Loading order…</p>}
         {!isPending && !signedIn && <Button asChild><Link href={`/login?next=${encodeURIComponent(`/payment/${result}?order=${orderId}`)}`}>Log in to view this order</Link></Button>}
         {lookup?.message && <p role="alert">{lookup.message}</p>}
+        {result !== "success" && order?.paymentStatus === "Not paid" && (
+          <p className="text-sm text-muted-foreground">No payment has been confirmed for this order.</p>
+        )}
         {order && <dl className="space-y-1 text-sm">
           <dt className="font-semibold">Harvest</dt><dd>{order.harvestTitle}</dd>
           <dt className="font-semibold">Total</dt><dd>{order.quantity} kg · {formatPrice(order.totalPaisa / 100)}</dd>
           <dt className="font-semibold">Payment status</dt><dd>{order.paymentStatus}</dd>
           <dt className="font-semibold">Transaction</dt><dd>{order.transactionId}</dd>
         </dl>}
-        <Button variant="outline" asChild><Link href="/dashboard/user/orders">My orders</Link></Button>
+        <div className="flex flex-wrap gap-3">
+          {result !== "success" && <Button asChild><Link href={backToBatch || "/batches"}>{backToBatch ? "Back to batch" : "Browse harvests"}</Link></Button>}
+          <Button variant="outline" asChild><Link href="/dashboard/user/orders">My orders</Link></Button>
+        </div>
       </div>
     </section>
   );

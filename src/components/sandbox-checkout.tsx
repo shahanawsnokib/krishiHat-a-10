@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useDemo } from "@/lib/demo-store";
@@ -23,7 +24,9 @@ export function SandboxCheckout({ batch }: { batch: DemoBatch }) {
   const [orderId, setOrderId] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const valid = validateQuantity(batch, Number(quantity));
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka" }).format();
+  const harvestClosed = batch.harvestDate < today;
+  const valid = !harvestClosed && validateQuantity(batch, Number(quantity));
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -55,7 +58,9 @@ export function SandboxCheckout({ batch }: { batch: DemoBatch }) {
       }
       window.location.assign(url.href);
     } catch (issue) {
-      setError(issue instanceof Error ? issue.message : "Could not start checkout. Try again.");
+      const message = issue instanceof Error ? issue.message : "Could not start checkout. Try again.";
+      setError(message);
+      toast.error(message);
     } finally {
       setBusy(false);
     }
@@ -64,7 +69,8 @@ export function SandboxCheckout({ batch }: { batch: DemoBatch }) {
   return <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
     <h2 className="text-xl font-bold">Pre-order this harvest</h2>
     <p className="mt-2 text-sm text-muted-foreground">SSLCommerz sandbox · test payments only. Use sample delivery details.</p>
-    {batch.status !== "Open" || availableKg(batch) < batch.minimumOrderKg
+    {harvestClosed ? <p className="mt-4">The pre-order window for this harvest has closed.</p>
+      : batch.status !== "Open" || availableKg(batch) < batch.minimumOrderKg
       ? <p className="mt-4">This harvest is unavailable for pre-order.</p>
       : !hydrated ? <p className="mt-4" role="status">Checking your account…</p>
       : !user ? <Button asChild className="mt-4"><Link href={`/login?next=${encodeURIComponent("/batches/" + batch.id)}`}>Log in to pre-order</Link></Button>
