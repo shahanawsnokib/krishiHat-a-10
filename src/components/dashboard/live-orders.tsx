@@ -5,10 +5,11 @@ import { useState } from "react";
 import { useDashboardData } from "@/lib/dashboard-api";
 import { formatPrice } from "@/lib/utils";
 import { DataTable, Empty, PageHeading, Panel, Status, cell, field } from "./dashboard-ui";
+import { TableThumbnail } from "./table-thumbnail";
 
 type Order = {
   id: string; harvestTitle: string; farmName?: string; quantity: number; totalPaisa: number;
-  harvestDate?: string; status: string; paymentStatus: string;
+  image?: string; harvestDate?: string; status: string; paymentStatus: string;
 };
 type Payment = {
   id: string; cropName: string; buyerEmail: string; operatorEmail?: string; tranId: string; amount: number;
@@ -27,7 +28,7 @@ export function BuyerOrders() {
     {loading ? <p role="status">Loading orders…</p> : error ? <p role="alert">{error}</p> : orders?.length
       ? <DataTable headings={["Harvest", "Farm", "Quantity", "Total", "Harvest date", "Order", "Payment"]}>
         {orders.map(order => <tr key={order.id}>
-          <td className={cell}><Link className="text-primary underline" href={`/payment/success?order=${order.id}`}>{order.harvestTitle}</Link></td>
+          <td className={cell}><div className="flex items-center gap-3"><TableThumbnail image={order.image} /><Link className="text-primary underline" href={`/payment/success?order=${order.id}`}>{order.harvestTitle}</Link></div></td>
           <td className={cell}>{order.farmName || "—"}</td><td className={cell}>{order.quantity} kg</td>
           <td className={cell}>{formatPrice(order.totalPaisa / 100)}</td><td className={cell}>{order.harvestDate || "—"}</td>
           <td className={cell}><Status value={order.status} /></td><td className={cell}><Status value={order.paymentStatus} /></td>

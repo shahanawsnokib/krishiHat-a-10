@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { DataTable, Empty, PageHeading, Panel, Status, cell, field } from "./dashboard-ui";
 import { ConfirmAction } from "./confirm-action";
+import { TableThumbnail } from "./table-thumbnail";
 
 function isVerifiedOperator(user: DemoUser) {
   return user.role === "operator" && user.verified;
@@ -44,7 +45,7 @@ export function BatchesView({ user, admin = false }: { user: DemoUser; admin?: b
       {loading ? <p role="status">Loading harvests…</p> : error ? <p role="alert">{error}</p> : batches?.length
         ? <DataTable headings={["Harvest", "Crop and farm", "Harvest date", "Sold / total kg", "Price/kg", "Status", ...(admin ? [] : ["Actions"])]}>
           {batches.map(batch => <tr key={batch.id}>
-            <td className={cell}><Link className="text-primary underline" href={"/batches/" + batch.id}>{batch.title}</Link></td>
+            <td className={cell}><div className="flex items-center gap-3"><TableThumbnail image={batch.image} /><Link className="text-primary underline" href={"/batches/" + batch.id}>{batch.title}</Link></div></td>
             <td className={cell}>{batch.crop} · {batch.operator}</td><td className={cell}>{batch.harvestDate}</td>
             <td className={cell}>{batch.bookedKg} / {batch.totalKg}</td><td className={cell}>{formatPrice(batch.pricePerKg)}</td>
             <td className={cell}><Status value={batch.status} /></td>

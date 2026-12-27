@@ -4,7 +4,9 @@ import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { ProfileAvatar } from "@/components/profile-avatar";
 import { ConfirmAction } from "./confirm-action";
+import { TableThumbnail } from "./table-thumbnail";
 import { dashboardRequest, useDashboardData } from "@/lib/dashboard-api";
 import { DataTable, Empty, PageHeading, Panel, Status, cell, field } from "./dashboard-ui";
 import type { Crop, DemoUser } from "@/types/demo";
@@ -55,7 +57,7 @@ export function CropManager() {
       {loading ? <p role="status">Loading crops…</p> : error ? <p role="alert">{error}</p>
         : data?.length ? <DataTable headings={["Crop", "Category", "Season", "Status", "Actions"]}>
         {data.map(crop => <tr key={crop.id}>
-          <td className={cell}>{crop.name}</td><td className={cell}>{crop.category}</td><td className={cell}>{crop.season}</td>
+          <td className={cell}><div className="flex items-center gap-3"><TableThumbnail image={crop.image} />{crop.name}</div></td><td className={cell}>{crop.category}</td><td className={cell}>{crop.season}</td>
           <td className={cell}><Status value={crop.active ? "Active" : "Inactive"} /></td>
           <td className={cell}><div className="flex flex-wrap gap-2">
             <Button variant="outline" onClick={() => { setSelected(crop); setEditing(true); }}>Edit</Button>
@@ -90,7 +92,7 @@ export function UserManager() {
     {loading ? <p role="status">Loading accounts…</p> : error ? <p role="alert">{error}</p> : users?.length
       ? <DataTable headings={["Name", "Email", "Role", "District", "Joined", "Verification"]}>
         {users.map(user => <tr key={user.id}>
-          <td className={cell}>{user.name}</td><td className={cell}>{user.email}</td><td className={cell}>{user.role}</td>
+          <td className={cell}><div className="flex items-center gap-3"><ProfileAvatar user={user} />{user.name}</div></td><td className={cell}>{user.email}</td><td className={cell}>{user.role}</td>
           <td className={cell}>{user.district}</td><td className={cell}>{new Date(user.createdAt).toLocaleDateString("en-BD")}</td>
           <td className={cell}>{user.role === "operator" && <ConfirmAction disabled={busy}
             label={user.isVerified || user.verified ? "Unverify" : "Verify"} message={`Change verification for ${user.name}?`} onConfirm={() => void verify(user)} />}</td>
