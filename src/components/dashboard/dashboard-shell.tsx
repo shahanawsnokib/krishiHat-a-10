@@ -19,13 +19,12 @@ import {
   Menu,
   X,
   LogOut,
-  RotateCcw,
   Sparkles,
 } from "lucide-react";
 import { Brand } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
 import { signOut } from "@/lib/auth-client";
-import { useDemo, resetDemo } from "@/lib/demo-store";
+import { useDemo } from "@/lib/demo-store";
 import { cn } from "@/lib/utils";
 import type { Role } from "@/types/demo";
 
@@ -203,23 +202,10 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
               {roleTitle(user.role)}
             </p>
             <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">
-              Sample dashboard data
+              KrishiHaat workspace
             </span>
           </div>
           <div className="flex items-center gap-3">
-            <Button
-              size="icon"
-              variant="ghost"
-              aria-label="Reset local demo"
-              onClick={() => {
-                if (window.confirm("Reset all browser-local demo changes?")) {
-                  resetDemo();
-                  router.push("/login");
-                }
-              }}
-            >
-              <RotateCcw className="size-4" />
-            </Button>
             <Link href="/dashboard/profile" className="flex items-center gap-2">
               <span className="grid size-10 place-items-center rounded-full bg-primary text-sm font-bold text-white">
                 {user.name
