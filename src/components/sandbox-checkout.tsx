@@ -70,6 +70,8 @@ export function SandboxCheckout({ batch }: { batch: DemoBatch }) {
       : !user ? <Button asChild className="mt-4"><Link href={`/login?next=${encodeURIComponent("/batches/" + batch.id)}`}>Log in to pre-order</Link></Button>
       : user.role !== "buyer" ? <p className="mt-4">Only buyers can place orders.</p>
       : <form className="mt-5 space-y-4" onSubmit={submit}>
+        <label className="block space-y-2 text-sm font-medium">Buyer name<Input value={user.name} readOnly /></label>
+        <label className="block space-y-2 text-sm font-medium">Email<Input value={user.email || ""} readOnly /></label>
         <label className="block space-y-2 text-sm font-medium">Quantity (kg)
           <Input type="number" min={batch.minimumOrderKg} max={availableKg(batch)} value={quantity} disabled={Boolean(orderId)} required onChange={e => setQuantity(e.target.value)} />
         </label>
@@ -82,7 +84,7 @@ export function SandboxCheckout({ batch }: { batch: DemoBatch }) {
           <Input name="address" autoComplete="street-address" disabled={Boolean(orderId)} required maxLength={500} />
         </label>
         <label className="block space-y-2 text-sm font-medium">Phone
-          <Input name="phone" type="tel" autoComplete="tel" disabled={Boolean(orderId)} required maxLength={30} />
+          <Input name="phone" type="tel" autoComplete="tel" defaultValue={user.phone || ""} disabled={Boolean(orderId)} required maxLength={30} />
         </label>
         <label className="block space-y-2 text-sm font-medium">Postal code
           <Input name="postcode" inputMode="numeric" autoComplete="postal-code" required maxLength={10} />

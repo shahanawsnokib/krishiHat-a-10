@@ -20,6 +20,9 @@ export interface DemoUser {
   role: Role;
   district: string;
   group?: string;
+  email?: string;
+  phone?: string;
+  address?: string;
   verified: boolean;
 }
 

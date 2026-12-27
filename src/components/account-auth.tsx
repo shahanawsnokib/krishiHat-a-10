@@ -18,7 +18,7 @@ export function AccountAuth({ register = false, initialRole = "buyer", nextPath 
   const [passwordError, setPasswordError] = useState("");
   const [busy, setBusy] = useState(false);
   const session = authClient.useSession();
-  const safeNext = nextPath && /^\/(?:batches\/[a-zA-Z0-9-]+|dashboard(?:\/[a-zA-Z0-9-]+)*|payment\/(?:success|fail|cancel)\?order=[a-fA-F0-9]{24})$/.test(nextPath)
+  const safeNext = nextPath && /^\/(?:ai-assistant|batches\/[a-zA-Z0-9-]+|dashboard(?:\/[a-zA-Z0-9-]+)*|payment\/(?:success|fail|cancel)\?order=[a-fA-F0-9]{24})$/.test(nextPath)
     ? nextPath
     : undefined;
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AppShell } from "@/components/app-shell";
+import { Toaster } from "sonner";
 import { AuthNotice } from "@/components/auth-notice";
 import "./globals.css";
 
@@ -20,6 +21,7 @@ export default function RootLayout({
       <body>
         <AppShell>{children}</AppShell>
         <AuthNotice />
+        <Toaster richColors position="bottom-right" />
       </body>
     </html>
   );
