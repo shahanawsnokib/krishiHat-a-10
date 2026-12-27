@@ -120,6 +120,9 @@ export function AccountAuth({ register = false, initialRole = "buyer", nextPath 
                       aria-invalid={Boolean(passwordError)} aria-describedby={passwordError ? "password-error" : undefined} required />
                     {passwordError && <span id="password-error" className="block text-sm text-red-700">{passwordError}</span>}
                   </label>
+                  {!register && (
+                    <Link className="inline-block text-sm font-medium text-primary underline" href="/forgot-password">Forgot password?</Link>
+                  )}
                   {error && <p role="alert" className="fixed bottom-5 right-5 z-50 max-w-sm rounded-xl bg-red-700 px-4 py-3 text-sm text-white shadow-lg">{error}</p>}
                   <Button type="submit" disabled={busy}>{busy ? "Please wait…" : register ? "Create account" : "Log in"}</Button>
                 </form>
