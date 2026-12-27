@@ -8,7 +8,7 @@ import {
   DataTable,
   Status,
   Empty,
-  cell,
+  TableCell,
   field,
 } from "@/components/dashboard/dashboard-ui";
 import { useDemo, updateDemo } from "@/lib/demo-store";
@@ -146,20 +146,20 @@ export function OrdersView({
                 (item) => item.id === order.batchId,
               );
               return (
-                <tr key={order.id}>
-                  <td className={cell}>
+                <tr role="row" key={order.id}>
+                  <TableCell label="Order">
                     <p className="font-semibold">{order.id}</p>
                     <p className="text-xs text-muted-foreground">
                       {order.createdAt}
                     </p>
-                  </td>
+                  </TableCell>
                   {admin && (
-                    <td className={cell}>
+                    <TableCell label="Buyer">
                       {state.users.find((item) => item.id === order.buyerId)
                         ?.name ?? "Buyer"}
-                    </td>
+                    </TableCell>
                   )}
-                  <td className={cell}>
+                  <TableCell label="Harvest">
                     {batch ? (
                       <Link
                         className="font-medium text-primary hover:underline"
@@ -170,16 +170,16 @@ export function OrdersView({
                     ) : (
                       "Harvest"
                     )}
-                  </td>
-                  <td className={cell}>{order.quantity} kg</td>
-                  <td className={cell}>{formatPrice(orderTotal(order))}</td>
-                  <td className={cell}>
+                  </TableCell>
+                  <TableCell label="Quantity">{order.quantity} kg</TableCell>
+                  <TableCell label="Total">{formatPrice(orderTotal(order))}</TableCell>
+                  <TableCell label="Status">
                     <Status value={order.status} />
-                  </td>
-                  <td className={cell}>
+                  </TableCell>
+                  <TableCell label="Payment">
                     <Status value={order.paymentStatus} />
-                  </td>
-                  <td className={cell}>
+                  </TableCell>
+                  <TableCell label="Action">
                     {!admin &&
                     order.status === "Awaiting payment" &&
                     order.paymentStatus === "Not paid" ? (
@@ -202,7 +202,7 @@ export function OrdersView({
                     ) : (
                       <span className="text-xs text-muted-foreground">—</span>
                     )}
-                  </td>
+                  </TableCell>
                 </tr>
               );
             })}

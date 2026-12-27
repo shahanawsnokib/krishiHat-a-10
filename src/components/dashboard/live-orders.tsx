@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useDashboardData } from "@/lib/dashboard-api";
 import { formatPrice } from "@/lib/utils";
-import { DataTable, Empty, PageHeading, Panel, Status, cell, field } from "./dashboard-ui";
+import { DataTable, Empty, PageHeading, Panel, Status, TableCell, field } from "./dashboard-ui";
 import { TableThumbnail } from "./table-thumbnail";
 
 type Order = {
@@ -27,11 +27,11 @@ export function BuyerOrders() {
     </select></label>
     {loading ? <p role="status">Loading orders…</p> : error ? <p role="alert">{error}</p> : orders?.length
       ? <DataTable headings={["Harvest", "Farm", "Quantity", "Total", "Harvest date", "Order", "Payment"]}>
-        {orders.map(order => <tr key={order.id}>
-          <td className={cell}><div className="flex items-center gap-3"><TableThumbnail image={order.image} /><Link className="text-primary underline" href={`/payment/success?order=${order.id}`}>{order.harvestTitle}</Link></div></td>
-          <td className={cell}>{order.farmName || "—"}</td><td className={cell}>{order.quantity} kg</td>
-          <td className={cell}>{formatPrice(order.totalPaisa / 100)}</td><td className={cell}>{order.harvestDate || "—"}</td>
-          <td className={cell}><Status value={order.status} /></td><td className={cell}><Status value={order.paymentStatus} /></td>
+        {orders.map(order => <tr role="row" key={order.id}>
+          <TableCell label="Harvest"><div className="flex items-center gap-3"><TableThumbnail image={order.image} /><Link className="text-primary underline" href={`/payment/success?order=${order.id}`}>{order.harvestTitle}</Link></div></TableCell>
+          <TableCell label="Farm">{order.farmName || "—"}</TableCell><TableCell label="Quantity">{order.quantity} kg</TableCell>
+          <TableCell label="Total">{formatPrice(order.totalPaisa / 100)}</TableCell><TableCell label="Harvest date">{order.harvestDate || "—"}</TableCell>
+          <TableCell label="Order"><Status value={order.status} /></TableCell><TableCell label="Payment"><Status value={order.paymentStatus} /></TableCell>
         </tr>)}
       </DataTable> : <Empty message="You have no orders with this status." />}
     </Panel>
@@ -50,9 +50,9 @@ export function PaymentHistory({ admin = false }: { admin?: boolean }) {
     </select></label>
     {loading ? <p role="status">Loading payments…</p> : error ? <p role="alert">{error}</p> : payments?.length
       ? <DataTable headings={["Transaction", ...(admin ? ["Buyer", "Operator"] : []), "Crop", "Amount", "Method", "Status", "Date"]}>
-        {payments.map(payment => <tr key={payment.id}><td className={cell}>{payment.tranId}</td>{admin && <><td className={cell}>{payment.buyerEmail}</td><td className={cell}>{payment.operatorEmail || "—"}</td></>}
-          <td className={cell}>{payment.cropName}</td><td className={cell}>{formatPrice(payment.amount)}</td><td className={cell}>{payment.cardType || "—"}</td>
-          <td className={cell}><Status value={payment.status} /></td><td className={cell}>{new Date(payment.createdAt).toLocaleDateString("en-BD")}</td>
+        {payments.map(payment => <tr role="row" key={payment.id}><TableCell label="Transaction">{payment.tranId}</TableCell>{admin && <><TableCell label="Buyer">{payment.buyerEmail}</TableCell><TableCell label="Operator">{payment.operatorEmail || "—"}</TableCell></>}
+          <TableCell label="Crop">{payment.cropName}</TableCell><TableCell label="Amount">{formatPrice(payment.amount)}</TableCell><TableCell label="Method">{payment.cardType || "—"}</TableCell>
+          <TableCell label="Status"><Status value={payment.status} /></TableCell><TableCell label="Date">{new Date(payment.createdAt).toLocaleDateString("en-BD")}</TableCell>
         </tr>)}
       </DataTable> : <Empty message="No payment records match this status." />}
     </Panel>

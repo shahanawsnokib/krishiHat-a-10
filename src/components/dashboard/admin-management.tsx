@@ -8,7 +8,7 @@ import { ProfileAvatar } from "@/components/profile-avatar";
 import { ConfirmAction } from "./confirm-action";
 import { TableThumbnail } from "./table-thumbnail";
 import { dashboardRequest, useDashboardData } from "@/lib/dashboard-api";
-import { DataTable, Empty, PageHeading, Panel, Status, cell, field } from "./dashboard-ui";
+import { DataTable, Empty, PageHeading, Panel, Status, TableCell, field } from "./dashboard-ui";
 import type { Crop, DemoUser } from "@/types/demo";
 
 const categories = ["Fruit", "Vegetable", "Rice & Grain", "Fish", "Honey & Dairy", "Spice"];
@@ -56,14 +56,14 @@ export function CropManager() {
     <Panel>
       {loading ? <p role="status">Loading crops…</p> : error ? <p role="alert">{error}</p>
         : data?.length ? <DataTable headings={["Crop", "Category", "Season", "Status", "Actions"]}>
-        {data.map(crop => <tr key={crop.id}>
-          <td className={cell}><div className="flex items-center gap-3"><TableThumbnail image={crop.image} />{crop.name}</div></td><td className={cell}>{crop.category}</td><td className={cell}>{crop.season}</td>
-          <td className={cell}><Status value={crop.active ? "Active" : "Inactive"} /></td>
-          <td className={cell}><div className="flex flex-wrap gap-2">
+        {data.map(crop => <tr role="row" key={crop.id}>
+          <TableCell label="Crop"><div className="flex items-center gap-3"><TableThumbnail image={crop.image} />{crop.name}</div></TableCell><TableCell label="Category">{crop.category}</TableCell><TableCell label="Season">{crop.season}</TableCell>
+          <TableCell label="Status"><Status value={crop.active ? "Active" : "Inactive"} /></TableCell>
+          <TableCell label="Actions"><div className="flex flex-wrap gap-2">
             <Button variant="outline" onClick={() => { setSelected(crop); setEditing(true); }}>Edit</Button>
             <Button variant="outline" disabled={busy} onClick={() => void change(crop, false)}>{crop.active ? "Deactivate" : "Activate"}</Button>
             <ConfirmAction label="Delete" message={`Delete ${crop.name}? Crops used by batches can only be deactivated.`} disabled={busy} onConfirm={() => void change(crop, true)} />
-          </div></td>
+          </div></TableCell>
         </tr>)}
       </DataTable> : <Empty message="No crops have been added." />}
     </Panel>
@@ -91,11 +91,11 @@ export function UserManager() {
     </select></label>
     {loading ? <p role="status">Loading accounts…</p> : error ? <p role="alert">{error}</p> : users?.length
       ? <DataTable headings={["Name", "Email", "Role", "District", "Joined", "Verification"]}>
-        {users.map(user => <tr key={user.id}>
-          <td className={cell}><div className="flex items-center gap-3"><ProfileAvatar user={user} />{user.name}</div></td><td className={cell}>{user.email}</td><td className={cell}>{user.role}</td>
-          <td className={cell}>{user.district}</td><td className={cell}>{new Date(user.createdAt).toLocaleDateString("en-BD")}</td>
-          <td className={cell}>{user.role === "operator" && <ConfirmAction disabled={busy}
-            label={user.isVerified || user.verified ? "Unverify" : "Verify"} message={`Change verification for ${user.name}?`} onConfirm={() => void verify(user)} />}</td>
+        {users.map(user => <tr role="row" key={user.id}>
+          <TableCell label="Name"><div className="flex items-center gap-3"><ProfileAvatar user={user} />{user.name}</div></TableCell><TableCell label="Email">{user.email}</TableCell><TableCell label="Role">{user.role}</TableCell>
+          <TableCell label="District">{user.district}</TableCell><TableCell label="Joined">{new Date(user.createdAt).toLocaleDateString("en-BD")}</TableCell>
+          <TableCell label="Verification">{user.role === "operator" && <ConfirmAction disabled={busy}
+            label={user.isVerified || user.verified ? "Unverify" : "Verify"} message={`Change verification for ${user.name}?`} onConfirm={() => void verify(user)} />}</TableCell>
         </tr>)}
       </DataTable> : <Empty message="No users match this role." />}
     </Panel>

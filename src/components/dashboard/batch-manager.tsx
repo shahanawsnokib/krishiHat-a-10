@@ -10,7 +10,7 @@ import type { Crop, DemoBatch, DemoUser } from "@/types/demo";
 import { formatPrice } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { DataTable, Empty, PageHeading, Panel, Status, cell, field } from "./dashboard-ui";
+import { DataTable, Empty, PageHeading, Panel, Status, TableCell, field } from "./dashboard-ui";
 import { ConfirmAction } from "./confirm-action";
 import { TableThumbnail } from "./table-thumbnail";
 
@@ -44,18 +44,18 @@ export function BatchesView({ user, admin = false }: { user: DemoUser; admin?: b
       </select></label>
       {loading ? <p role="status">Loading harvests…</p> : error ? <p role="alert">{error}</p> : batches?.length
         ? <DataTable headings={["Harvest", "Crop and farm", "Harvest date", "Sold / total kg", "Price/kg", "Status", ...(admin ? [] : ["Actions"])]}>
-          {batches.map(batch => <tr key={batch.id}>
-            <td className={cell}><div className="flex items-center gap-3"><TableThumbnail image={batch.image} /><Link className="text-primary underline" href={"/batches/" + batch.id}>{batch.title}</Link></div></td>
-            <td className={cell}>{batch.crop} · {batch.operator}</td><td className={cell}>{batch.harvestDate}</td>
-            <td className={cell}>{batch.bookedKg} / {batch.totalKg}</td><td className={cell}>{formatPrice(batch.pricePerKg)}</td>
-            <td className={cell}><Status value={batch.status} /></td>
-            {!admin && <td className={cell}><div className="flex flex-wrap gap-2">
+          {batches.map(batch => <tr role="row" key={batch.id}>
+            <TableCell label="Harvest"><div className="flex items-center gap-3"><TableThumbnail image={batch.image} /><Link className="text-primary underline" href={"/batches/" + batch.id}>{batch.title}</Link></div></TableCell>
+            <TableCell label="Crop and farm">{batch.crop} · {batch.operator}</TableCell><TableCell label="Harvest date">{batch.harvestDate}</TableCell>
+            <TableCell label="Sold / total kg">{batch.bookedKg} / {batch.totalKg}</TableCell><TableCell label="Price/kg">{formatPrice(batch.pricePerKg)}</TableCell>
+            <TableCell label="Status"><Status value={batch.status} /></TableCell>
+            {!admin && <TableCell label="Actions"><div className="flex flex-wrap gap-2">
               <Button asChild variant="outline"><Link href={`/dashboard/operator/batches/${batch.id}`}>View orders</Link></Button>
               {isVerifiedOperator(user) && batch.status === "Open" && <>
                 <Button asChild variant="outline"><Link href={`/dashboard/operator/batches/${batch.id}/edit`}>Edit</Link></Button>
                 <ConfirmAction label="Delete" message={`Delete ${batch.title}? Batches with order history cannot be deleted.`} onConfirm={() => void remove(batch.id)} disabled={busy} />
               </>}
-            </div></td>}
+            </div></TableCell>}
           </tr>)}
         </DataTable> : <Empty message="No harvest batches match this status." />}
     </Panel>
@@ -137,9 +137,9 @@ export function OperatorBatchDetail({ id, batch, user }: { id: string; batch: De
       {loading ? <p role="status">Loading orders…</p> : error ? <p role="alert">{error}</p> : data?.length
         ? <><p className="mb-3">{data.length} orders · {formatPrice(data.filter(order => order.paymentStatus === "Paid").reduce((sum, order) => sum + order.totalPaisa, 0) / 100)} paid</p>
           <DataTable headings={["Buyer", "Phone", "Delivery address", "Quantity", "Total", "Order", "Payment"]}>
-          {data.map(order => <tr key={order.id}><td className={cell}>{order.buyerName}</td><td className={cell}>{order.phone}</td>
-            <td className={cell}>{order.district}, {order.address}</td><td className={cell}>{order.quantity} kg</td><td className={cell}>{formatPrice(order.totalPaisa / 100)}</td>
-            <td className={cell}><Status value={order.status} /></td><td className={cell}><Status value={order.paymentStatus} /></td></tr>)}
+          {data.map(order => <tr role="row" key={order.id}><TableCell label="Buyer">{order.buyerName}</TableCell><TableCell label="Phone">{order.phone}</TableCell>
+            <TableCell label="Delivery address">{order.district}, {order.address}</TableCell><TableCell label="Quantity">{order.quantity} kg</TableCell><TableCell label="Total">{formatPrice(order.totalPaisa / 100)}</TableCell>
+            <TableCell label="Order"><Status value={order.status} /></TableCell><TableCell label="Payment"><Status value={order.paymentStatus} /></TableCell></tr>)}
         </DataTable></> : <Empty message="This batch has no orders." />}
     </Panel>
   </>;

@@ -38,6 +38,42 @@ a { text-decoration: none; }
 .site-container { width: min(100% - 2rem, 1200px); margin-inline: auto; }
 .display-type { font-family: Georgia, "Times New Roman", serif; letter-spacing: -0.035em; }
 .photo-fallback { background: radial-gradient(ellipse at 25% 30%, #dfeac9, transparent 55%), linear-gradient(135deg, #7e9f70, #315c3f); }
+.dashboard-table-container { container-type: inline-size; }
+.dashboard-cell-label { display: none; }
+html:has(.dashboard-drawer[open]) { overflow: hidden; }
+
+@container (width < 46rem) {
+  .dashboard-table, .dashboard-table tbody { display: block; }
+  .dashboard-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .dashboard-table tbody tr {
+    display: block;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    padding: 0.375rem 0.75rem;
+  }
+  .dashboard-table tbody tr + tr { margin-top: 0.75rem; }
+  .dashboard-table tbody td {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+  }
+  .dashboard-table tbody td + td { border-top: 1px solid var(--border); }
+  .dashboard-cell-label {
+    display: block;
+    color: var(--muted-foreground);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+}
 
 @media (min-width: 768px) {
   .site-container { width: min(100% - 4rem, 1200px); }
